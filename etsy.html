@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Connect Etsy</title>
+<style>
+  body { margin: 0; background: #F3ECDE; color: #2E3A30; font: 18px/1.5 system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font: 700 28px/1.2 Georgia, serif; color: #3F5E45; margin: 0 0 12px; }
+  a.go { display: block; margin: 28px 0 16px; padding: 18px; border-radius: 14px; background: #A8552F; color: #fff; text-align: center; font-weight: 700; text-decoration: none; }
+  [hidden] { display: none !important; }
+  a.go:focus-visible { outline: 3px solid #3F5E45; outline-offset: 3px; }
+  p { margin: 0 0 12px; }
+</style>
+<main>
+  <h1 id="title">Nothing to do here</h1>
+  <p id="text">This page only ends the Etsy sign-in of the shop owner.</p>
+  <a class="go" id="go" hidden>Finish</a>
+  <p id="note" hidden>GitHub opens with everything filled in. Tap the green button to create the issue. Do it now: the code expires fast.</p>
+</main>
+<script>
+  // Nothing is stored or sent anywhere: the one-time code is only put into the Finish link.
+  const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+  const code = q.get('code'), state = q.get('state');
+  history.replaceState(null, '', location.pathname);
+  if (code && state) {
+    $('title').textContent = 'Almost done';
+    $('text').textContent = 'Etsy said yes. One last tap:';
+    $('go').href = 'https://github.com/popilopilo/fork-and-passport/issues/new?' +
+      new URLSearchParams({ title: 'Connect Etsy code', body: 'code=' + code + '\nstate=' + state });
+    $('go').hidden = $('note').hidden = false;
+  } else if (q.get('error')) {
+    $('title').textContent = 'Etsy did not connect';
+    $('text').textContent = q.get('error_description') || q.get('error');
+  }
+</script>
+</html>

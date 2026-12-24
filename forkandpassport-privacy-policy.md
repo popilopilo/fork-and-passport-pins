@@ -1,4 +1,4 @@
-# Privacy policy: ForkAndPassport Pinterest tools
+# ForkAndPassport privacy policy (Pinterest tools)
 
 This app is used only by the owner of the ForkAndPassport shop to read the statistics of its own Pinterest account (impressions, saves, clicks of its own pins) and, later, to schedule its own pins.
 
